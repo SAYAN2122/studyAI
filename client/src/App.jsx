@@ -47,8 +47,19 @@ function App() {
           }
         />
 
+        {/* AI Chat */}
+
         <Route
           path="/chat"
+          element={
+            <ProtectedRoute>
+              <AIChat />
+            </ProtectedRoute>
+          }
+        />
+
+        <Route
+          path="/chat/:id"
           element={
             <ProtectedRoute>
               <AIChat />
