@@ -1,13 +1,17 @@
-import axios from "./axios";
+import api from "../services/api";
 
-export const getChats = () =>
-  axios.get("/api/chats");
+export const getChats = () => {
+  return api.get("/chats");
+};
 
-export const createChat = () =>
-  axios.post("/api/chats");
+export const createChat = () => {
+  return api.post("/chats");
+};
 
-export const getChat = (id) =>
-  axios.get(`/api/chats/${id}`);
+export const getChat = (id) => {
+  return api.get(`/chats/${id}`);
+};
 
-export const deleteChat = (id) =>
-  axios.delete(`/api/chats/${id}`);
+export const deleteChat = (id) => {
+  return api.delete(`/chats/${id}`);
+};

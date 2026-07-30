@@ -15,8 +15,7 @@ import {
   getChats,
   createChat,
   deleteChat,
-} from "../api/chatApi";
-
+} from "../../api/chatApi";
 const menuItems = [
   {
     name: "Dashboard",
