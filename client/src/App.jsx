@@ -1,5 +1,4 @@
 import {
-  BrowserRouter,
   Routes,
   Route,
   Navigate,
@@ -20,96 +19,92 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Routes>
+    <Routes>
 
-        {/* Public Routes */}
+      {/* Public Routes */}
 
-        <Route path="/" element={<Landing />} />
+      <Route path="/" element={<Landing />} />
 
-        <Route path="/login" element={<Login />} />
+      <Route path="/login" element={<Login />} />
 
-        <Route path="/signup" element={<Signup />} />
+      <Route path="/signup" element={<Signup />} />
 
-        <Route
-          path="/register"
-          element={<Navigate to="/signup" replace />}
-        />
+      <Route
+        path="/register"
+        element={<Navigate to="/signup" replace />}
+      />
 
-        {/* Protected Routes */}
+      {/* Protected Routes */}
 
-        <Route
-          path="/dashboard"
-          element={
-            <ProtectedRoute>
-              <Dashboard />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/dashboard"
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
+      />
 
-        {/* AI Chat */}
+      <Route
+        path="/chat"
+        element={
+          <ProtectedRoute>
+            <AIChat />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/chat"
-          element={
-            <ProtectedRoute>
-              <AIChat />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/chat/:id"
+        element={
+          <ProtectedRoute>
+            <AIChat />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/chat/:id"
-          element={
-            <ProtectedRoute>
-              <AIChat />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/pdf"
+        element={
+          <ProtectedRoute>
+            <PDFPage />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/pdf"
-          element={
-            <ProtectedRoute>
-              <PDFPage />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/study-sessions"
+        element={
+          <ProtectedRoute>
+            <MyStudySessions />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/study-sessions"
-          element={
-            <ProtectedRoute>
-              <MyStudySessions />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/study-session/:id"
+        element={
+          <ProtectedRoute>
+            <StudySessionDetails />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/study-session/:id"
-          element={
-            <ProtectedRoute>
-              <StudySessionDetails />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="/profile"
+        element={
+          <ProtectedRoute>
+            <Profile />
+          </ProtectedRoute>
+        }
+      />
 
-        <Route
-          path="/profile"
-          element={
-            <ProtectedRoute>
-              <Profile />
-            </ProtectedRoute>
-          }
-        />
+      <Route
+        path="*"
+        element={<Navigate to="/" replace />}
+      />
 
-        <Route
-          path="*"
-          element={<Navigate to="/" replace />}
-        />
-
-      </Routes>
-    </BrowserRouter>
+    </Routes>
   );
 }
 
