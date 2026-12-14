@@ -3,7 +3,7 @@ import groq from "../config/groq.js";
 export const generateAIResponse = async (prompt) => {
   try {
     const completion = await groq.chat.completions.create({
-      model: "llama-3.3-70b-versatile",
+      model: process.env.GROQ_MODEL || "openai/gpt-oss-120b",
 
       messages: [
         {
@@ -18,7 +18,8 @@ export const generateAIResponse = async (prompt) => {
       ],
 
       temperature: 0.7,
-      max_tokens: 1024,
+      reasoning_effort: "low",
+      max_completion_tokens: 2048,
     });
 
     return completion.choices[0].message.content;
